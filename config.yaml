@@ -1,0 +1,48 @@
+# Trading Bot Configuration
+
+trading:
+  mode: PAPER  # PAPER or LIVE
+  symbols:
+    - SPY
+    - QQQ
+    - AAPL
+    - MSFT
+    - TSLA
+
+risk_management:
+  max_position_size: 10000
+  max_daily_loss: 5000
+  max_portfolio_risk: 0.05
+  max_open_positions: 10
+  stop_loss_percentage: 0.20
+  take_profit_percentage: 0.50
+
+options_strategy:
+  strategy_type: "maximize_premium"  # maximize_premium, delta_neutral, volatility_arbitrage
+  min_days_to_expiry: 7
+  max_days_to_expiry: 45
+  min_option_volume: 100
+  min_open_interest: 500
+  min_delta: 0.30
+  max_delta: 0.70
+  preferred_strategies:
+    - "covered_call"
+    - "cash_secured_put"
+    - "vertical_spread"
+    - "iron_condor"
+
+market_data:
+  streaming_enabled: true
+  quote_refresh_seconds: 1
+  options_chain_refresh_seconds: 60
+
+logging:
+  level: INFO
+  console_output: true
+  file_output: true
+  file_path: logs/trading_bot.log
+
+simulation:
+  initial_capital: 100000
+  commission_per_contract: 0.65
+  slippage_percentage: 0.001
